@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">VirtualGoogleHomeDevice</string>
+    <string name="user_visible_description">Controls the virtual smart home device status.</string>
+</resources>

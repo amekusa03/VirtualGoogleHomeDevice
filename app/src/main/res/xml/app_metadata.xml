@@ -1,0 +1,7 @@
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:description="This app controls an Ubuntu PC via local network.
+    Functions:
+    - turnOn: Sends WOL to wake PC.
+    - turnOff: Sends TCP token to shutdown PC.
+    - getStatus: Checks PC online status via Ping."
+    appfn:displayDescription="@string/user_visible_description" />

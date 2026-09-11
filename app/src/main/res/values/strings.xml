@@ -1,4 +1,25 @@
 <resources>
     <string name="app_name">VirtualGoogleHomeDevice</string>
     <string name="user_visible_description">Controls the virtual smart home device status.</string>
+    <string name="virtual_pc">Virtual PC</string>
+    <string name="device_status">Virtual Device Status</string>
+    <string name="status_pc_on">PC: ON</string>
+    <string name="status_pc_off">PC: OFF</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="btn_turn_on">Turn PC ON (WOL)</string>
+    <string name="btn_turn_off">Turn PC OFF (TCP)</string>
+    <string name="title_settings">Settings</string>
+    <string name="pref_category_network">Network Settings</string>
+    <string name="pref_pc_ip">PC IP Address</string>
+    <string name="pref_pc_mac">PC MAC Address</string>
+    <string name="pref_category_shutdown">Shutdown Settings</string>
+    <string name="pref_pc_shutdown_port">Shutdown Port</string>
+    <string name="pref_pc_shutdown_token">Shutdown Token</string>
+    <string name="pc_control_service_title">PC Control</string>
+    <string name="control_title">Ubuntu PC</string>
+    <string name="control_subtitle">Smart Controller</string>
+    <string name="control_status_running">Running</string>
+    <string name="control_status_stopped">Stopped</string>
+    <string name="control_action_power">Power</string>
 </resources>

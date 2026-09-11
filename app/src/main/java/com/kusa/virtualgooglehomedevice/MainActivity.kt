@@ -70,10 +70,10 @@ class MainActivity : AppCompatActivity() {
     private fun updateUI(isOn: Boolean) {
         if (isOn) {
             statusIndicator.setBackgroundColor(Color.YELLOW)
-            statusText.text = "PC: ON"
+            statusText.text = getString(R.string.status_pc_on)
         } else {
             statusIndicator.setBackgroundColor(Color.DKGRAY)
-            statusText.text = "PC: OFF"
+            statusText.text = getString(R.string.status_pc_off)
         }
     }
 

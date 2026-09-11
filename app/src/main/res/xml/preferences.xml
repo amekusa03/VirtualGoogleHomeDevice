@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <PreferenceCategory app:title="Network Settings">
+    <PreferenceCategory app:title="@string/pref_category_network">
         <EditTextPreference
             app:key="pc_ip"
-            app:title="PC IP Address"
+            app:title="@string/pref_pc_ip"
             app:useSimpleSummaryProvider="true"
             app:defaultValue="192.168.1.100" />
 
         <EditTextPreference
             app:key="pc_mac"
-            app:title="PC MAC Address"
+            app:title="@string/pref_pc_mac"
             app:useSimpleSummaryProvider="true"
             app:defaultValue="AA:BB:CC:DD:EE:FF" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="Shutdown Settings">
+    <PreferenceCategory app:title="@string/pref_category_shutdown">
         <EditTextPreference
             app:key="pc_shutdown_port"
-            app:title="Shutdown Port"
+            app:title="@string/pref_pc_shutdown_port"
             app:useSimpleSummaryProvider="true"
             app:defaultValue="8888" />
 
         <EditTextPreference
             app:key="pc_shutdown_token"
-            app:title="Shutdown Token"
+            app:title="@string/pref_pc_shutdown_token"
             app:useSimpleSummaryProvider="true"
             app:defaultValue="secure_pc_shutdown_token_12345" />
     </PreferenceCategory>

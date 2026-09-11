@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">VirtualGoogleHomeDevice</string>
+    <string name="user_visible_description">仮想スマートホームデバイスの状態を制御します。</string>
+    <string name="virtual_pc">Virtual PC</string>
+    <string name="device_status">仮想デバイスの状態</string>
+    <string name="status_pc_on">PC: 起動中</string>
+    <string name="status_pc_off">PC: 停止中</string>
+    <string name="status_on">起動中</string>
+    <string name="status_off">停止中</string>
+    <string name="btn_turn_on">PCを起動 (WOL)</string>
+    <string name="btn_turn_off">PCを停止 (TCP)</string>
+    <string name="title_settings">設定</string>
+    <string name="pref_category_network">ネットワーク設定</string>
+    <string name="pref_pc_ip">PC IPアドレス</string>
+    <string name="pref_pc_mac">PC MACアドレス</string>
+    <string name="pref_category_shutdown">シャットダウン設定</string>
+    <string name="pref_pc_shutdown_port">シャットダウンポート</string>
+    <string name="pref_pc_shutdown_token">シャットダウントークン</string>
+    <string name="pc_control_service_title">PCコントロール</string>
+    <string name="control_title">Ubuntu PC</string>
+    <string name="control_subtitle">スマートコントローラー</string>
+    <string name="control_status_running">起動中</string>
+    <string name="control_status_stopped">停止中</string>
+    <string name="control_action_power">電源</string>
+</resources>

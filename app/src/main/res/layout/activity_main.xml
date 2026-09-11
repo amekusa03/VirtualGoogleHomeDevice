@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorPrimary"
-        app:title="Virtual PC"
+        app:title="@string/virtual_pc"
         app:titleTextColor="@android:color/white"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -29,7 +29,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Virtual Device Status"
+            android:text="@string/device_status"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -45,7 +45,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="OFF"
+            android:text="@string/status_off"
             android:textSize="32sp" />
 
         <Button
@@ -53,14 +53,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Turn PC ON (WOL)" />
+            android:text="@string/btn_turn_on" />
 
         <Button
             android:id="@+id/btnOff"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Turn PC OFF (TCP)" />
+            android:text="@string/btn_turn_off" />
 
     </LinearLayout>
 

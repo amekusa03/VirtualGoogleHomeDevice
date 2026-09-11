@@ -28,8 +28,8 @@ class PCControlService : ControlsProviderService() {
         val pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
         val control = Control.StatelessBuilder("ubuntu_pc", pendingIntent)
-            .setTitle("Ubuntu PC")
-            .setSubtitle("Smart Controller")
+            .setTitle(getString(R.string.control_title))
+            .setSubtitle(getString(R.string.control_subtitle))
             .setDeviceType(DeviceTypes.TYPE_OUTLET)
             .build()
 
@@ -48,11 +48,11 @@ class PCControlService : ControlsProviderService() {
                 val pendingIntent = PendingIntent.getActivity(this@PCControlService, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
                 val control = Control.StatefulBuilder("ubuntu_pc", pendingIntent)
-                    .setTitle("Ubuntu PC")
-                    .setSubtitle(if (isOn) "Running" else "Stopped")
+                    .setTitle(getString(R.string.control_title))
+                    .setSubtitle(getString(if (isOn) R.string.control_status_running else R.string.control_status_stopped))
                     .setDeviceType(DeviceTypes.TYPE_OUTLET)
                     .setStatus(Control.STATUS_OK)
-                    .setControlTemplate(ToggleTemplate("pc_toggle", ControlButton(isOn, "Power")))
+                    .setControlTemplate(ToggleTemplate("pc_toggle", ControlButton(isOn, getString(R.string.control_action_power))))
                     .build()
                 
                 updatePublisher?.submit(control)

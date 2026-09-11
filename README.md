@@ -1,58 +1,60 @@
 # VirtualGoogleHomeDevice
 
-Androidスマートフォンから Ubuntu PC の電源をリモート制御（起動・終了）するためのプロジェクトです。
-Google アシスタント、Android デバイスコントロール（クイック設定タイル）、およびアプリ内 UI から操作が可能です。
+[English](README.md) | [日本語](README.ja.md)
 
-## 🚀 主な機能
+A project to remotely control (wake and shut down) an Ubuntu PC from an Android smartphone.
+Control is available via Google Assistant, Android Device Controls (Quick Settings tile), and the in-app UI.
 
-1.  **Wake-on-LAN (WOL)**: マジックパケットを送信して、シャットダウン状態の PC を起動します。
-2.  **TCP Shutdown**: PC 側で動作するデーモンにトークンを送信し、安全にシャットダウンを実行します。
-3.  **リアルタイム死活監視**: Ping を使用して PC の起動状態（ON/OFF）を 2 秒周期で監視し、UI に反映します。
-4.  **Google アシスタント連携 (AppFunctions)**: 音声操作（例：「[アプリ名] でライトをつけて」）で PC を制御できます。
-5.  **Android デバイスコントロール**: スマホの電源メニューやクイック設定パネルに操作タイルを追加できます。
-※「[アプリ名] でライトをつけて」は仮想的な機能です。実際には Ubuntu を起動する機能であり、Google スマートホームデバイスは表示されません。
+## 🚀 Features
 
-## 📦 プロジェクト構成
+1. **Wake-on-LAN (WOL)**: Sends magic packets to wake up your PC from a powered-off state.
+2. **TCP Shutdown**: Sends a secure token to a lightweight daemon running on your Ubuntu PC to safely shut down.
+3. **Real-time Status Monitoring**: Uses Ping every 2 seconds to monitor PC power state (ON/OFF) and reflects it on the UI.
+4. **Google Assistant Integration (AppFunctions)**: Control your PC via voice commands (e.g., "Turn on the light in [App Name]").
+5. **Android Device Controls**: Add a quick-access power tile to your phone's Power Menu or Quick Settings panel.
+*Note: "Turn on the light in [App Name]" is a virtual device action. In practice, it triggers the Ubuntu PC power action, and no physical Google Smart Home device is displayed.*
 
-- **app/**: Android アプリケーションのソースコード。
-- **ubuntu_shutdown_daemon.py**: Ubuntu PC 側で実行するシャットダウン待ち受け用デーモン。
+## 📦 Project Structure
 
-## 🛠️ セットアップ手順
+- **app/**: Source code for the Android application.
+- **ubuntu_shutdown_daemon.py**: Python daemon running on the Ubuntu PC to receive shutdown commands.
 
-### 1. Ubuntu PC の設定
+## 🛠️ Setup Guide
 
-1.  `ubuntu_shutdown_daemon.py` を PC にコピーします。
-2.  スクリプト内の `SHUTDOWN_TOKEN` を必要に応じて変更します。
-3.  デーモンを起動します（`sudo` 権限が必要です）:
-    ```bash
-    sudo python3 ubuntu_shutdown_daemon.py
-    ```
-4.  PC の BIOS/UEFI 設定で **Wake-on-LAN (WOL)** を有効にしてください。
-5.  `sudo shutdown` コマンドをパスワードなしで実行できるように設定することを推奨します。
+### 1. Ubuntu PC Setup
 
-### 2. Android アプリの設定
+1. Copy `ubuntu_shutdown_daemon.py` to your Ubuntu PC.
+2. Modify `SHUTDOWN_TOKEN` inside the script if needed.
+3. Start the daemon (requires `sudo` privileges):
+   ```bash
+   sudo python3 ubuntu_shutdown_daemon.py
+   ```
+4. Enable **Wake-on-LAN (WOL)** in your PC's BIOS/UEFI settings.
+5. It is recommended to configure `sudo shutdown` to run without a password prompt.
 
-1.  アプリをビルドしてスマートフォンにインストールします。
-2.  アプリを起動し、右上の **Settings**（歯車アイコン）をタップします。
-3.  以下の情報を入力してください（戻るだけで保存されます）:
-    - **PC IP Address**: Ubuntu PC の IP アドレス。
-    - **PC MAC Address**: Ubuntu PC のネットワークアダプタの MAC アドレス。
-    - **Shutdown Port**: デーモンが待機しているポート（デフォルト: 8888）。
-    - **Shutdown Token**: `ubuntu_shutdown_daemon.py` に設定したトークン。
+### 2. Android App Setup
 
-## 📱 使いかた
+1. Build and install the app on your Android smartphone.
+2. Open the app and tap the **Settings** (gear icon) in the top-right toolbar.
+3. Configure the following options (automatically saved upon navigating back):
+   - **PC IP Address**: IP address of your Ubuntu PC.
+   - **PC MAC Address**: MAC address of your Ubuntu PC's network adapter.
+   - **Shutdown Port**: Port where the daemon is listening (Default: `8888`).
+   - **Shutdown Token**: Token configured in `ubuntu_shutdown_daemon.py`.
 
-### クイック設定タイルの追加
-1.  Android のクイック設定パネル（または電源メニュー）を開きます。
-2.  「デバイス コントロール」の編集画面から「Ubuntu PC」タイルを探して追加します。
-3.  タイルをタップするだけで PC の ON/OFF が可能です。
+## 📱 How to Use
 
-### Google アシスタント
-Google アシスタントに向かって「[アプリ名] でライトをつけて」や「[アプリ名] でライトを消して」と話しかけてください。
-※Google アプリ側の認識状況により、初回反応までに時間がかかる場合があります。
+### Adding Quick Settings Tile
+1. Open your Android Quick Settings panel (or Power Menu).
+2. Edit "Device Controls" and find the "Ubuntu PC" tile to add it.
+3. Simply tap the tile to toggle PC power ON/OFF.
 
-## 📝 技術スタック
+### Google Assistant
+Say commands such as "Turn on the light in [App Name]" or "Turn off the light in [App Name]" to Google Assistant.
+*Note: Depending on Google app indexing, it may take some time before voice actions are recognized for the first time.*
+
+## 📝 Tech Stack
 - **Language**: Kotlin
 - **Framework**: Android SDK (Target 36, Compile 37)
-- **Library**: AppFunctions (alpha10), AndroidX Preference, Coroutines Flow
-- **Protocol**: WOL (UDP Port 9), TCP (Custom Port)
+- **Libraries**: AppFunctions (alpha10), AndroidX Preference, Coroutines Flow
+- **Protocols**: WOL (UDP Port 9), TCP (Custom Port)
